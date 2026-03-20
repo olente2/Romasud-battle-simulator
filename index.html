@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onpointerdown="if(event.target.closest('button')) playClickSound()">
+
+  <!-- ══════════════════ TITLE SCREEN ══════════════════ -->
+  <div id="title-screen" class="screen active">
+    <div class="stars"></div>
+    <div class="title-glow"></div>
+
+    <div class="title-logo">
+      <div class="line1">⚔ ROMA SUD BATTLE SIMULATOR ⚔</div>
+      <div class="line2">~ by Swarmer ~</div>
+      <div class="line3">v0.1 ALPHA</div>
+    </div>
+
+    <div class="title-chars">
+      <div class="title-char-box">
+        <img src="assets/sprites/swarmerone_front.png"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+             class="title-sprite" alt="Swarmerone">
+        <canvas id="title-swarmerone" class="title-sprite" width="96" height="96" style="display:none;"></canvas>
+        <div class="title-char-name">SWARMERONE</div>
+      </div>
+      <div class="title-char-box">
+        <img src="assets/sprites/darklughi_front.png"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+             class="title-sprite" alt="Darklughi">
+        <canvas id="title-darklughi" class="title-sprite" width="96" height="96" style="display:none;"></canvas>
+        <div class="title-char-name">DARKLUGHI</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="showScreen('team-screen')">▶ PREMI PER INIZIARE</button>
+  </div>
+
+  <!-- ══════════════════ TEAM SELECT ══════════════════ -->
+  <div id="team-screen" class="screen">
+    <div class="team-title">◆ SCEGLI IL TUO TEAM ◆</div>
+    <div class="team-subtitle">Seleziona fino a 6 personaggi</div>
+    <div class="team-slots" id="team-slots"></div>
+    <div class="characters-grid" id="chars-grid"></div>
+    <button class="btn-start-battle" id="start-btn" onclick="startBattle()" disabled>
+      ⚔ INIZIA LA BATTAGLIA
+    </button>
+  </div>
+
+  <!-- ══════════════════ BATTLE SCREEN ══════════════════ -->
+  <div id="battle-screen" class="screen">
+    <div class="battle-arena">
+
+      <!-- Field -->
+      <div class="battle-field" id="battle-field">
+        <div class="cloud"></div>
+        <div class="cloud" style="left:40%"></div>
+
+        <div class="platform-enemy platform"></div>
+        <div class="platform-player platform"></div>
+
+        <!-- Enemy sprite: tries PNG first, falls back to canvas -->
+        <img  id="img-enemy"    class="sprite-enemy sprite-img" src="" alt="" style="display:none;">
+        <canvas id="canvas-enemy" class="sprite-enemy sprite-canvas" width="96"  height="96"></canvas>
+
+        <!-- Player sprite -->
+        <img  id="img-player"   class="sprite-player sprite-img" src="" alt="" style="display:none;">
+        <canvas id="canvas-player" class="sprite-player sprite-canvas" width="112" height="112"></canvas>
+
+        <!-- Enemy HUD -->
+        <div class="hud-enemy">
+          <div class="hud-name">
+            <span id="enemy-name">???</span>
+            <span id="enemy-type-badge" class="type-badge"></span>
+          </div>
+          <div class="hud-level" id="enemy-level">Lv.50</div>
+          <div class="hp-bar-container">
+            <div class="hp-label">
+              <span>HP</span>
+              <span id="enemy-hp-text">100/100</span>
+            </div>
+            <div class="hp-bar-bg">
+              <div class="hp-bar-fill" id="enemy-hp-bar" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player HUD -->
+        <div class="hud-player">
+          <div class="hud-name">
+            <span id="player-name">???</span>
+            <span id="player-type-badge" class="type-badge"></span>
+          </div>
+          <div class="hud-level" id="player-level">Lv.50</div>
+          <div class="hp-bar-container">
+            <div class="hp-label">
+              <span>HP</span>
+              <span id="player-hp-text">100/100</span>
+            </div>
+            <div class="hp-bar-bg">
+              <div class="hp-bar-fill" id="player-hp-bar" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team preview dots -->
+        <div class="team-preview" id="team-preview"></div>
+
+        <!-- Switch panel overlay -->
+        <div class="switch-panel" id="switch-panel">
+          <div class="switch-title">◆ SCEGLI IL PROSSIMO PERSONAGGIO ◆</div>
+          <div class="switch-options" id="switch-options"></div>
+        </div>
+      </div><!-- /battle-field -->
+
+      <!-- Bottom UI -->
+      <div class="battle-bottom">
+        <div class="battle-message-box">
+          <div class="battle-log" id="battle-log"></div>
+          <div class="message-prompt" id="msg-prompt">▼</div>
+        </div>
+        <div class="moves-panel">
+          <div class="moves-title">— MOSSE —</div>
+          <div id="moves-container"></div>
+        </div>
+      </div>
+
+    </div><!-- /battle-arena -->
+  </div>
+
+  <!-- ══════════════════ GAME OVER ══════════════════ -->
+  <div id="gameover-screen" class="screen">
+    <div class="gameover-title" id="gameover-title">SCONFITTA!</div>
+    <div class="gameover-sub"   id="gameover-sub"></div>
+    <button class="btn-primary" onclick="showScreen('title-screen')" style="margin-top:20px">
+      ↩ TORNA AL TITOLO
+    </button>
+  </div>
+
+  <script src="battle.js"></script>
+</body>
+</html>
