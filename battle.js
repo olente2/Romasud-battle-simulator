@@ -74,15 +74,15 @@ const ASSETS = {
     },
     sfx: {
       ui_click: 'assets/audio/sfx/ui_click.ogg',
-      hit_physical:   'assets/audio/sfx/hit_physical.ogg',
-      hit_special:    'assets/audio/sfx/hit_special.ogg',
+      hit_physical:   'assets/audio/sfx/hit_physical.wav',
+      hit_special:    'assets/audio/sfx/hit_special.wav',
       miss:           'assets/audio/sfx/miss.ogg',
       stat_up:        'assets/audio/sfx/stat_up.ogg',
       stat_down:      'assets/audio/sfx/stat_down.ogg',
-      heal:           'assets/audio/sfx/heal.ogg',
-      faint:          'assets/audio/sfx/faint.ogg',
-      battle_start:   'assets/audio/sfx/battle_start.ogg',
-      warning:        'assets/audio/sfx/warning.ogg',
+      heal:           'assets/audio/sfx/heal.wav',
+      faint:          'assets/audio/sfx/faint.wav',
+      battle_start:   'assets/audio/sfx/battle_start.wav',
+      warning:        'assets/audio/sfx/warning.wav',
       // Effetti per mosse specifiche (chiave = move id):
       raggio_programmante:  'assets/audio/sfx/move_raggio.ogg',
       spricciottinamento:   'assets/audio/sfx/move_spricciottino.ogg',
@@ -102,7 +102,7 @@ const ASSETS = {
 
 const Audio = (() => {
   let bgMusic      = null;   // HTMLAudioElement per musica
-  let musicVolume  = 0.4;    // 0.0 – 1.0
+  let musicVolume  = 0.2;    // 0.0 – 1.0
   let sfxVolume    = 0.7;
   let musicEnabled = true;
   let sfxEnabled   = true;
@@ -174,13 +174,13 @@ const Audio = (() => {
    *  1. Effetto specifico della mossa (per ID)
    *  2. Effetto per categoria (physical / special / status)
    */
-  function playSfxForMove(move, resultType) {
+  function playSfxForMove(move, resultType, volume) {
     // resultType: 'hit' | 'miss' | 'stat' | 'heal' | 'warning'
     if (resultType === 'miss') { playSfx('miss'); return; }
 
     // Effetto specifico della mossa
     if (ASSETS.audio.sfx[move.id]) {
-      playSfx(move.id);
+      playSfx(move.id, volume);
       return;
     }
     // Fallback per categoria
@@ -494,7 +494,7 @@ const MOVES = {
   raggio_programmante: {
     id: 'raggio_programmante', name: 'Raggio Programmante',
     type: 'Programmazione', category: 'special',
-    power: 60, accuracy: 100, pp: 10,
+    power: 80, accuracy: 100, pp: 10,
     description: 'SPEC 60 | ACC 100',
     effect: null
   },
@@ -502,7 +502,7 @@ const MOVES = {
   lanciasushi: {
     id: 'lanciasushi', name: 'Lanciasushi',
     type: 'Normale', category: 'physical',
-    power: 30, accuracy: 30, pp: 15, hits: 3,
+    power: 30, accuracy: 80, pp: 15, hits: 3,
     description: 'FIS 30×3 | ACC 30',
     effect: null
   },
@@ -700,7 +700,7 @@ function updateHUD(who, battler) {
   const badge = document.getElementById(`${who}-type-badge`);
   const t     = TYPES[battler.type];
   badge.className   = `type-badge ${t?.cssClass || ''}`;
-  badge.textContent = battler.type;
+  badge.textContent = battler.type.substring(0,3);
   updateHPBar(who);
 }
 

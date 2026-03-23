@@ -293,8 +293,9 @@ body {
   */
   background-image: url('assets/bg/bg.png');
   background-size: cover;
+  background-blend-mode: multiply;
   background-position: center bottom;
-  background-color: #2a4a8a; /* fallback sky colour */
+  background-color: #2e2e2e; /* fallback sky colour */
 }
 /* CSS-gradient fallback (shown when bg.png is missing) */
 .battle-field.no-bg {
@@ -331,12 +332,12 @@ body {
 .platform-enemy {
   width: 200px; height: 40px;
   background: radial-gradient(ellipse, rgba(0,0,0,0.4) 40%, transparent 70%);
-  top: 120px; left: 55%; transform: translateX(-50%);
+  top: 205px; left: 75%; transform: translateX(-50%);
 }
 .platform-player {
   width: 220px; height: 45px;
   background: radial-gradient(ellipse, rgba(0,0,0,0.4) 40%, transparent 70%);
-  bottom: 60px; left: 28%; transform: translateX(-50%);
+  bottom: 0; left: 20%; transform: translateX(-50%);
 }
 
 /* Sprites (shared rules for both <img> and <canvas>) */
@@ -348,7 +349,7 @@ body {
 }
 .sprite-enemy {
   width: 96px; height: 200px;
-  top: 30px; left: 55%; transform: translateX(-50%);
+  top: 30px; left: 75%; transform: translateX(-50%);
   animation: idle-enemy 2s ease-in-out infinite;
 }
 .sprite-player {
